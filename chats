@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Мои чаты</title>
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f5f6fb;
+    color: #2c3e50;
+  }
+nav {
+  margin-right: auto;
+}
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #d085f3;
+  }
+    button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: none;
+    background-color: #dbc4e6;
+    border-radius: 4px;
+    cursor: pointer;
+  } 
+  header nav {
+  margin-left: 800px;
+}
+  .site-title {
+    font-size: 1.5rem;
+    color: #fff;
+    font-weight: bold;
+  }
+
+  .nav-buttons {
+    display: flex;
+    gap: 10px;
+  }
+  .nav-buttons a {
+    text-decoration: none;
+    padding: 8px 16px;
+    background-color: #fff;
+    color: #333;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+  }
+  .nav-buttons a:hover {
+    background-color: #e0e0e0;
+  }
+
+  .chat-container {
+    display: flex;
+    height: calc(100vh - 80px);
+  }
+
+  .chat-list {
+    width: 300px;
+    background-color: #eaecef;
+    border-right: 1px solid #ccc;
+    overflow-y: auto;
+  }
+  .chat-item {
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s;
+  }
+  .chat-item:hover {
+    background-color: #dfe1e6;
+  }
+  .chat-item.active {
+    background-color: #ecf0f5;
+  }
+  .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+  }
+  .chat-info {
+    flex: 1;
+  }
+  .chat-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  .messages-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 20px;
+    overflow-y: auto;
+    background-color: #f5f6fb;
+  }
+  .message {
+    max-width: 70%;
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    word-wrap: break-word;
+  }
+  .sent {
+    align-self: flex-end;
+    background-color: #d085f3;
+    color: #fff;
+  }
+  .received {
+    align-self: flex-start;
+    background-color: #f1f0f0;
+  }
+  .input-area {
+    display: flex;
+    padding: 10px 20px;
+    border-top: 1px solid #ccc;
+    background-color: #f5f6fb;
+  }
+  .input-field {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 1rem;
+  }
+  .send-btn {
+    margin-left: 10px;
+    padding: 10px 15px;
+    background-color: #d085f3;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .send-btn:hover {
+    background-color: #d085f3;
+  }
+  @media(max-width: 768px) {
+    .chat-container {
+      flex-direction: column;
+      height: auto;
+    }
+    .chat-list {
+      width: 100%;
+      max-height: 250px;
+    }
+    .messages-area {
+      height: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+    <a href="about.html" style="text-decoration: none;"><h2 style="color: #ffffff;">KaTuha</h2></a>
+    <nav>
+      <ul style="display: flex; gap: 20px; list-style: none; margin: 0; padding: 0;">
+        <li><button><a href="about.html" >Главная</a></button></li>
+        <li><button><a href="profile.html" >Профиль</a></button></li>
+        <li><button><a href="chats.html"class="active">Чаты</a></button></li>
+        <li><button><a href="chernovik.html">Черновики</a></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="chat-container">
+  <!-- Список чатов -->
+  <div class="chat-list" id="chatList">
+    <div class="chat-item active" data-chat="support">
+      <img src="https://i.pinimg.com/736x/8d/1b/46/8d1b467bb2338fdb8ca6f686c5b6e06b.jpg" alt="Аватар" class="avatar" />
+      <div class="chat-info">
+        <div class="chat-name">Суд</div>
+        <div class="last-message">Этот чат с судьёй недоступен для переписки без приглашения от других пользователей.</div>
+      </div>
+    </div>
+    <div class="chat-item" data-chat="friend">
+      <img src="https://avatars.mds.yandex.net/get-shedevrum/13310193/img_084c812f52b311efbc80da33bc274a7a/orig" alt="Аватар" class="avatar" />
+      <div class="chat-info">
+        <div class="chat-name">Слушка Ставрополь</div>
+        <div class="last-message">кто хочет со мной в роблокс сыграть и дружить потом? я катя мне 10, люблю песню эладес....</div>
+      </div>
+    </div>
+    <div class="chat-item" data-chat="family">
+      <img src="https://sh-int17-svetlograd-r07.gosweb.gosuslugi.ru/netcat_files/232/4769/53d8d2451a959a2c0a2e8d7940f53df6_big.jpg" alt="Аватар" class="avatar" />
+      <div class="chat-info">
+        <div class="chat-name">Следопыты</div>
+        <div class="last-message">АХАХАХХАХААХХ на ее табло посмотрите</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="messages-area" id="messages">
+    <div class="message">
+      Выберите чат слева, чтобы начать общение.
+    </div>
+  </div>
+</div>
+
+<div class="input-area">
+  <input type="text" class="input-field" placeholder="Введите сообщение..." id="messageInput" />
+  <button class="send-btn" aria-label="Отправить">➤</button>
+</div>
+
+<script>
+  const chats = {
+    support: {
+      name: "Суд",
+      messages: [
+        {type: 'received', text: 'Этот чат с судьёй недоступен для переписки без приглашения от других пользователей.'}
+      ]
+    },
+    friend: {
+      name: "Слушка Ставрополь",
+      messages: [
+        {type: 'received', text: 'У КОГО ЕСТЬ ВИДОС С МАРИНКОЙ С ЛЕВОКУМКИ ПИШИТЕ В ЛС СРОЧНО'},
+        {type: 'sent', text: 'Кто знает что случилось с Даниилом с третей школы? Его рил в психушку забрали?'},
+        {type: 'received', text: 'Правда забрали, у него депрессия или что-то типа того'},
+        {type: 'received', text: 'кто хочет со мной в роблокс сыграть и дружить потом? я катя мне 10, люблю песню эладес и лабубу, пиши я'}
+      ]
+    },
+    family: {
+      name: "Следопыты",
+      messages: [
+        {type: 'received', text: 'АХАХАХХАХАХАХАХХАХА, посмотрите историю златы в тг'},
+        {type: 'received', text: 'Че за дебик рядом с ней'},
+        {type: 'sent', text: 'АХАХАХХАХААХХ на ее табло посмотрите'}
+      ]
+    }
+  };
+
+  let currentChat = 'support';
+
+  const messageContainer = document.getElementById('messages');
+  const messageInput = document.getElementById('messageInput');
+  const sendButton = document.querySelector('.send-btn');
+  const chatItems = document.querySelectorAll('.chat-item');
+
+  function loadChat(chatId) {
+    currentChat = chatId;
+    document.querySelectorAll('.chat-item').forEach(item => item.classList.remove('active'));
+    document.querySelector(`.chat-item[data-chat="${chatId}"]`).classList.add('active');
+
+    messageContainer.innerHTML = '';
+
+    chats[chatId].messages.forEach(msg => {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'message ' + (msg.type === 'sent' ? 'sent' : 'received');
+      msgDiv.textContent = msg.text;
+      messageContainer.appendChild(msgDiv);
+    });
+
+    messageContainer.scrollTop = messageContainer.scrollHeight;
+
+    document.querySelector('header h2').textContent = chats[chatId].name;
+  }
+
+  function sendMessage() {
+    const text = messageInput.value.trim();
+    if (text === '') return;
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'message sent';
+    msgDiv.textContent = text;
+    messageContainer.appendChild(msgDiv);
+    messageInput.value = '';
+
+    setTimeout(() => {
+      const replyDiv = document.createElement('div');
+      replyDiv.className = 'message received';
+      messageContainer.appendChild(replyDiv);
+      messageContainer.scrollTop = messageContainer.scrollHeight;
+    }, 1000);
+  }
+  chatItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const chatId = item.getAttribute('data-chat');
+      loadChat(chatId);
+    });
+  });
+
+  document.querySelector('.send-btn').addEventListener('click', sendMessage);
+  document.getElementById('messageInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      sendMessage();
+    }
+  });
+
+  window.onload = () => {
+    loadChat(currentChat);
+  };
+</script>
+</body>
+</html>
